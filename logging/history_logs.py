@@ -1,7 +1,7 @@
 import json
 from datetime import datetime
 from ai_agent.display import style_print as sp
-from . import logger as log
+import ai_agent.logging.logger as log
 
 from ai_agent.getenv import dossier_actuel as dossier_source
 nom_fichier = str(dossier_source) + "/chat_history.json"

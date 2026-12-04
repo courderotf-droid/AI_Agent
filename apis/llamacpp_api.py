@@ -1,12 +1,12 @@
 from openai import OpenAI
 from openai import OpenAIError
-
 from ai_agent.display import gestion_erreurs as erreurs
 
-try:
+from ai_agent.getenv import LLAMACPP_IP, LLAMACPP_PORT
 
+try:
     client = OpenAI(
-        base_url="http://localhost:8080/v1",
+        base_url=f"http://{LLAMACPP_IP}:{LLAMACPP_PORT}/v1",
         api_key="sk-no-key-required"
     )
 
@@ -17,7 +17,7 @@ try:
             return client.models.list()
 
         except OpenAIError as e:
-            erreurs.gerer_erreur("Erreur llama.cpp :", e)
+            erreurs.gerer_erreur(f"Erreur llama.cpp : {e}")
             raise
 
         except Exception as e:
@@ -31,7 +31,7 @@ try:
             return client.models.retrieve(modele)
 
         except OpenAIError as e:
-            erreurs.gerer_erreur("Erreur llama.cpp :", e)
+            erreurs.gerer_erreur(f"Erreur llama.cpp : {e}")
             raise
 
         except Exception as e:
@@ -62,7 +62,7 @@ try:
             return response.choices[0].message.content
 
         except OpenAIError as e:
-            erreurs.gerer_erreur("Erreur llama.cpp :", e)
+            erreurs.gerer_erreur(f"Erreur llama.cpp : {e}")
             raise
 
         except Exception as e:
@@ -90,7 +90,7 @@ try:
                     callback(contenu)
 
         except OpenAIError as e:
-            erreurs.gerer_erreur("Erreur llama.cpp :", e)
+            erreurs.gerer_erreur(f"Erreur llama.cpp : {e}")
             raise
 
         except Exception as e:

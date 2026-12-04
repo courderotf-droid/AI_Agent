@@ -2,7 +2,6 @@ from getenv import dossier_actuel
 import json
 import display.gestion_erreurs as erreurs
 
-
 try:
     ## Initialisation de variables
     contexte = []
@@ -58,5 +57,7 @@ try:
 
     add_system_prompt()
 
-except Exception as e:
-    erreurs.gerer_erreur(e)
+except FileNotFoundError:
+    erreurs.gerer_erreur("Fichier 'data/prompts.json' absent")
+except json.JSONDecodeError:
+    erreurs.gerer_erreur("JSON invalide dans le fichier prompts")

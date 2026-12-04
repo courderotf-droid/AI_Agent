@@ -22,7 +22,7 @@ try:
             return response.message.content
 
         except ollama.ResponseError as e:
-            erreurs.gerer_erreur("Erreur Ollama :", e.error)
+            erreurs.gerer_erreur(f"Erreur Ollama : {e.error}")
             raise
 
         except Exception as e:
@@ -47,7 +47,7 @@ try:
                     callback(contenu)
 
         except ollama.ResponseError as e:
-            erreurs.gerer_erreur("Erreur Ollama :", e.error)
+            erreurs.gerer_erreur(f"Erreur Ollama : {e.error}")
             raise
 
         except Exception as e:
@@ -60,8 +60,11 @@ try:
         try:
             return ollama.list()
 
+        except ConnectionError as e:
+            erreurs.gerer_erreur(f"Erreur Ollama : {e}")
+
         except ollama.ResponseError as e:
-            erreurs.gerer_erreur("Erreur Ollama :", e.error)
+            erreurs.gerer_erreur(f"Erreur Ollama : {e.error}")
             raise
 
         except Exception as e:
@@ -75,7 +78,7 @@ try:
             return ollama.show(modele)
 
         except ollama.ResponseError as e:
-            erreurs.gerer_erreur("Erreur Ollama :", e.error)
+            erreurs.gerer_erreur(f"Erreur Ollama : {e.error}")
             raise
 
         except Exception as e:
