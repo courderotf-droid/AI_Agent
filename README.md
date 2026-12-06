@@ -1,4 +1,11 @@
-# AI Agent
+```
+                _    ___       _                    _       ██      ██████
+               / \  |_ _|     / \   __ _  ___ _ __ | |     ███     ██    ██
+              / _ \  | |     / _ \ / _` |/ _ \ '_ \| __|    ██     ██    ██
+             / ___ \ | |    / ___ \ (_| |  __/ | | | |_     ██     ██    ██
+            /_/   \_\___|  /_/   \_\__, |\___|_| |_|\__|  ██████ ▄  ██████
+                                   |___/
+```
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)

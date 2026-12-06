@@ -25,10 +25,6 @@ try:
         import ai_agent.logging.history_logs as hist
     #
 
-    sp.print_message_lancement(
-        f"Chat avec Ollama (Interface: {"Telegram" if vars.TELEGRAM else "Terminal"}, Mode test: {'activé' if MODE_TEST else 'désactivé'})"
-    )
-
     ## Création du prompt système
     with open(dossier_actuel / "data/prompts.json", 'r', encoding='utf-8') as f:
         prompts = json.load(f)
@@ -36,6 +32,7 @@ try:
     prompt_systeme_agent = prompts['prompt_système_agent']
 
     ## Routage API
+
     def liste_modeles():
         if LLM_ENGINE == "ollama":
             return ollama.liste_modeles()
@@ -61,8 +58,9 @@ try:
 
         # A revoir/vérifier
         if not reponse in ['error', 'Error', 'ERROR']:
+            sp.affichage_demarage()
 
-            print("API du moteur connectée avec succès!")
+            sp.print_message_auto("API du moteur connectée avec succès!")
 
             log.info(
                 "Accès à l'API vérifié avec succès!",
