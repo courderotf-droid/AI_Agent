@@ -16,5 +16,9 @@ venv/
 
 # Historique
 chat_history.json
+history.db
+
+# Cache
+history_mode.json
 
 tests/

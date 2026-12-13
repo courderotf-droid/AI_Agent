@@ -23,6 +23,8 @@ try:
 
     if HISTORIQUE:
         import ai_agent.logging.history_logs as hist
+
+        historique = hist.HistoryRouter()
     #
 
     ## Création du prompt système
@@ -56,7 +58,6 @@ try:
 
         reponse = liste_modeles()
 
-        # A revoir/vérifier
         if not reponse in ['error', 'Error', 'ERROR']:
             sp.affichage_demarage()
 
@@ -69,7 +70,7 @@ try:
 
     def hist_wrapper(texte, role):
         if HISTORIQUE:
-            hist.logger_message(texte, role)
+            historique.logger_message(texte, role)
 
     def traiter_retour(retour):
 

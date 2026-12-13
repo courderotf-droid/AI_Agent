@@ -16,6 +16,7 @@ try:
     TELEGRAM = os.getenv('TELEGRAM', 'False') == 'True'
     HISTORIQUE = os.getenv('HISTORIQUE', 'False') == 'True'
     LLM_ENGINE = os.getenv('LLM_ENGINE')
+    HISTORY_MODE = os.getenv('HISTORY_MODE')
 
     if LLM_ENGINE == 'ollama':
         OLLAMA_MODELE = os.getenv('OLLAMA_MODELE')

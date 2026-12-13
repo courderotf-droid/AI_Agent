@@ -19,7 +19,7 @@ def log_critical(logger, erreur, action=None, source='system'):
     logger.critical(msg)
 
 def setup_logger():
-    log_dir = dossier_actuel / 'logs/logs.log'
+    log_dir = dossier_actuel / 'logging'
     logger = logging.getLogger()
     logger.setLevel(logging.INFO)
 
